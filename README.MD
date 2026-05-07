@@ -1,3 +1,6 @@
+# В чем суть?
+Allows me to write academic papers in markdown and convert them to PDFs with required by university formatting
+
 # Что у вас тут происходит?
 
 `md2pdf.py` это основной файл для конвертации:
