@@ -1,0 +1,144 @@
+/* ========== СТРАНИЦА И ПОЛЯ ========== */
+@page {
+    size: A4;
+    margin: 20mm 10mm 20mm 30mm;  /* верх право низ лево */
+
+    /* Нумерация страниц: вверху справа, отступ 10 мм от верхнего края */
+    @top-right {
+        content: counter(page);
+        font-family: "Times New Roman", serif;
+        font-size: 14pt;
+        margin-top: 10mm;
+    }
+}
+
+/* ========== БАЗОВЫЙ СТИЛЬ ТЕКСТА ========== */
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 14pt;
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;                  /* переносы включены */
+    -weasy-hyphens: auto;
+    widows: 2;                      /* минимум 2 строки внизу страницы */
+    orphans: 2;                     /* минимум 2 строки вверху страницы */
+}
+
+/* ========== АБЗАЦ: красная строка 15 мм ========== */
+p {
+    text-indent: 15mm;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========== ЗАГОЛОВКИ: без красной строки, без переносов ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-size: 14pt;
+    text-indent: 0;
+    hyphens: none;
+    -weasy-hyphens: none;
+    text-align: center;               /* или center — уточните в требованиях вуза */
+    font-weight: bold;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    text-transform: uppercase;
+}
+
+/* ========== ТАБЛИЦЫ: без красной строки ========== */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 4px;
+}
+
+th, td {
+    text-indent: 0;
+    font-family: "Times New Roman", serif;
+    font-size: 14pt;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* ========== РИСУНКИ ========== */
+figure {
+    text-indent: 0;
+    margin: 12pt 0;
+    padding: 0;
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+figure img {
+    display: block;
+    max-width: 170mm;
+    max-height: 200mm;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* ========== ПОДПИСИ К ТАБЛИЦАМ И РИСУНКАМ ========== */
+caption,
+.table-caption,
+.figure-caption,
+figcaption {
+    display: block;
+    width: 100%;
+    text-indent: 0;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 14pt;
+    margin-top: 6pt;
+    margin-bottom: 6pt;
+}
+
+/* ========== ПОДПИСЬ ТАБЛИЦЫ ========== */
+
+/* номер таблицы */
+.table-number {
+    display: block;
+    text-align: right;
+    font-weight: normal;
+}
+
+/* текст подписи */
+.table-title {
+    display: block;
+    text-align: center;
+    font-weight: normal;
+}
+
+/* ========== СПИСКИ ========== */
+ul, ol {
+    text-indent: 0;
+    padding-left: 2em;
+}
+
+li {
+    text-indent: 0;
+}
+
+/* ========== РАЗРЫВЫ СТРАНИЦ ДЛЯ РАЗДЕЛОВ ========== */
+/* Используем классы, которые добавим через Python */
+
+.page-break {
+    page-break-before: always;
+}
+
+/* Альтернативно — по заголовкам h1 */
+h1 {
+    break-before: always;
+}
+
+/* Но первый h1 не должен создавать пустую страницу */
+h1:first-of-type {
+    break-before: avoid;
+}
